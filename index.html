@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRIKE-ELITE | Counter-Strike серверінен Админ және VIP сатып алу</title>
+    <!-- Tailwind CSS қосу -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter және Rajdhani қаріптері -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome белгішелері -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        cs: {
+                            dark: '#0B0D10',
+                            card: '#13171D',
+                            cardHover: '#191E26',
+                            border: '#232A34',
+                            orange: '#F97316',
+                            gold: '#EAB308',
+                            amber: '#D97706',
+                            text: '#E2E8F0',
+                            muted: '#94A3B8'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-orange': '0 0 20px rgba(249, 115, 22, 0.35)',
+                        'neon-gold': '0 0 25px rgba(234, 179, 8, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cs-dark text-cs-text antialiased selection:bg-cs-orange selection:text-white overflow-x-hidden">
+
+    <!-- Хабарламалар (Toast) контейнері -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Фондық тор және тактикалық жарық -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cs-orange/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-cs-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#232A34_1px,transparent_1px)] [background-size:24px_24px] opacity-30"></div>
+    </div>
+
+    <!-- ==================== ЖОҒАРҒЫ МӘЗІР (HEADER) ==================== -->
+    <header class="sticky top-0 z-40 bg-cs-dark/90 backdrop-blur-md border-b border-cs-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-4">
+                
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cs-orange to-cs-gold flex items-center justify-center text-cs-dark font-display font-bold text-2xl shadow-neon-orange group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crosshairs"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-xl tracking-wider text-white leading-none">
+                            STRIKE<span class="text-cs-orange">-ELITE</span>
+                        </div>
+                        <span class="text-[11px] font-semibold tracking-widest text-cs-muted uppercase">CS 1.6 / CS2 Жобасы</span>
+                    </div>
+                </a>
+
+                <!-- Сервер мониторингі виджеті -->
+                <div class="hidden xl:flex items-center gap-4 bg-cs-card border border-cs-border rounded-xl px-4 py-2 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-emerald-400 font-semibold">ONLINE</span>
+                    </div>
+                    <div class="h-4 w-[1px] bg-cs-border"></div>
+                    <div class="flex items-center gap-1.5 text-cs-muted">
+                        <i class="fa-solid fa-users text-cs-orange"></i>
+                        <span>Ойыншылар: <strong class="text-white">28 / 32</strong></span>
+                    </div>
+                    <div class="h-4 w-[1px] bg-cs-border"></div>
+                    <div class="flex items-center gap-1.5 text-cs-muted">
+                        <i class="fa-solid fa-map text-cs-gold"></i>
+                        <span>Карта: <strong class="text-white">de_mirage</strong></span>
+                    </div>
+                    <div class="h-4 w-[1px] bg-cs-border"></div>
+                    <button onclick="copyToClipboard('46.174.52.18:27015', 'Сервердің IP-мекенжайы көшірілді!')" 
+                            class="flex items-center gap-2 bg-cs-dark hover:bg-cs-border/60 text-white font-mono px-2.5 py-1 rounded-lg border border-cs-border transition cursor-pointer group"
+                            title="IP көшіру үшін басыңыз">
+                        <span>46.174.52.18:27015</span>
+                        <i class="fa-regular fa-copy text-cs-orange group-hover:scale-110 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Навигация (Desktop) -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <a href="#pricing" class="text-cs-text hover:text-cs-orange transition">Артықшылықтар</a>
+                    <a href="#rules" class="text-cs-text hover:text-cs-orange transition">Ережелер</a>
+                    <a href="#commands" class="text-cs-text hover:text-cs-orange transition">Командалар</a>
+                    <button onclick="openPurchaseModal('admin', 30)" class="bg-gradient-to-r from-cs-orange to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-semibold px-4 py-2 rounded-lg shadow-neon-orange transition transform active:scale-95 cursor-pointer">
+                        Құқық сатып алу
+                    </button>
+                </nav>
+
+                <!-- Мобильді мәзір батырмасы -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-cs-card border border-cs-border text-cs-text hover:text-cs-orange">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Мобильді мониторинг панелі және мәзір -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-cs-border space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-cs-card p-3 rounded-xl border border-cs-border text-xs">
+                    <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 28/32 • de_mirage
+                    </span>
+                    <button onclick="copyToClipboard('46.174.52.18:27015', 'Сервердің IP-мекенжайы көшірілді!')" class="font-mono bg-cs-dark px-2.5 py-1 rounded border border-cs-border text-cs-orange">
+                        46.174.52.18:27015 <i class="fa-regular fa-copy ml-1"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-2 text-sm font-medium">
+                    <a href="#pricing" class="px-3 py-2 rounded-lg hover:bg-cs-card transition">Тарифтер мен артықшылықтар</a>
+                    <a href="#rules" class="px-3 py-2 rounded-lg hover:bg-cs-card transition">Әкімшілік ережелері</a>
+                    <a href="#commands" class="px-3 py-2 rounded-lg hover:bg-cs-card transition">Командалар мен мүмкіндіктер</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== БАСТЫ ЭКРАН (HERO SECTION) ==================== -->
+    <section class="relative z-10 pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-cs-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Сол жақ мәтіндік баған -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cs-orange/10 border border-cs-orange/30 text-cs-orange text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-shield-halved"></i> Төлемнен кейін автоматты түрде лезде беріледі
+                    </div>
+                    
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.15]">
+                        COUNTER-STRIKE СЕРВЕРІНДЕГІ <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cs-orange via-amber-400 to-cs-gold">
+                            ҮСТЕМДІККЕ ҚОЛ ЖЕТКІЗ
+                        </span>
+                    </h1>
+                    
+                    <p class="text-cs-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Сервердегі тәртіпті сақта, читерлерді жазала, эксклюзивті қару скиндеріне, VIP-мәзірге, кик/баннан қорғаныс иммунитетіне және әкімшіліктің жабық чатына қол жеткіз.
+                    </p>
+
+                    <!-- Шағын артықшылықтар -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="bg-cs-card/80 border border-cs-border rounded-xl p-3 text-center">
+                            <i class="fa-solid fa-bolt text-cs-orange text-lg mb-1"></i>
+                            <div class="text-xs font-semibold text-white">10 сек ішінде беру</div>
+                        </div>
+                        <div class="bg-cs-card/80 border border-cs-border rounded-xl p-3 text-center">
+                            <i class="fa-solid fa-gun text-cs-gold text-lg mb-1"></i>
+                            <div class="text-xs font-semibold text-white">Топ скиндер мен пышақтар</div>
+                        </div>
+                        <div class="bg-cs-card/80 border border-cs-border rounded-xl p-3 text-center">
+                            <i class="fa-solid fa-user-shield text-cs-orange text-lg mb-1"></i>
+                            <div class="text-xs font-semibold text-white">Толық иммунитет</div>
+                        </div>
+                        <div class="bg-cs-card/80 border border-cs-border rounded-xl p-3 text-center">
+                            <i class="fa-solid fa-headset text-cs-gold text-lg mb-1"></i>
+                            <div class="text-xs font-semibold text-white">24/7 Қолдау қызметі</div>
+                        </div>
+                    </div>
+
+                    <!-- Әрекет батырмалары -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cs-orange to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-sm uppercase tracking-wider shadow-neon-orange transition transform hover:-translate-y-0.5 text-center">
+                            <i class="fa-solid fa-crown mr-2"></i> Артықшылық таңдау
+                        </a>
+                        <a href="#rules" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cs-card hover:bg-cs-cardHover border border-cs-border text-white font-semibold text-sm uppercase tracking-wider transition text-center">
+                            <i class="fa-solid fa-book-skull mr-2 text-cs-muted"></i> Сервер ережелері
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Оң жақ тактикалық карточка / промокод -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-cs-card border border-cs-border rounded-2xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-cs-orange text-cs-dark font-display font-bold text-xs px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+                            Маусымдық науқан
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-cs-orange/15 border border-cs-orange/30 flex items-center justify-center text-cs-orange text-2xl">
+                                <i class="fa-solid fa-ticket"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-2xl text-white uppercase">Барлығына 15% жеңілдік</h3>
+                                <p class="text-xs text-cs-muted">Сатып алу кезінде промокодты қолданыңыз</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-cs-dark border border-dashed border-cs-orange/50 rounded-xl p-4 flex items-center justify-between gap-3 mb-6">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-cs-muted block">Промокод:</span>
+                                <span class="font-mono font-bold text-xl text-cs-gold tracking-widest">CS2026</span>
+                            </div>
+                            <button onclick="copyToClipboard('CS2026', 'CS2026 промокоды көшірілді!')" class="px-4 py-2 rounded-lg bg-cs-orange/20 hover:bg-cs-orange text-cs-orange hover:text-white font-semibold text-xs transition cursor-pointer">
+                                Көшіру
+                            </button>
+                        </div>
+
+                        <div class="space-y-3 text-xs text-cs-muted border-t border-cs-border pt-4">
+                            <div class="flex items-center justify-between">
+                                <span><i class="fa-solid fa-check text-emerald-400 mr-2"></i>CS 1.6 және CS2 қолдауы</span>
+                                <span class="text-white font-medium">Steam / Non-Steam</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Никнейм + құпиясөз арқылы байлау</span>
+                                <span class="text-white font-medium">немесе SteamID арқылы</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Карта ауысқан соң бірден қосылады</span>
+                                <span class="text-white font-medium">Автоматты түрде</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ТАРИФТЕР МЕН АРТЫҚШЫЛЫҚТАР (PRICING) ==================== -->
+    <section id="pricing" class="relative z-10 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Бөлім тақырыбы -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-cs-orange font-semibold text-xs uppercase tracking-widest">Артықшылықтар дүкені</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase">
+                    СЕРВЕРДЕГІ ӨЗ <span class="text-cs-orange">МӘРТЕБЕҢДІ</span> ТАҢДА
+                </h2>
+                <p class="text-cs-muted text-sm sm:text-base">
+                    Төмендегі артықшылық мерзімін таңдаңыз — барлық тарифтердің бағасы автоматты түрде қайта есептеледі.
+                </p>
+
+                <!-- Мерзім ауыстырғышы (7 күн / 30 күн / Мәңгілік) -->
+                <div class="inline-flex flex-wrap justify-center p-1.5 bg-cs-card border border-cs-border rounded-2xl mt-4 gap-1">
+                    <button type="button" onclick="setGlobalDuration(7)" id="dur-btn-7" class="duration-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-cs-muted hover:text-white">
+                        7 күн
+                    </button>
+                    <button type="button" onclick="setGlobalDuration(30)" id="dur-btn-30" class="duration-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-cs-orange text-white shadow-neon-orange">
+                        30 күн <span class="ml-1 text-[10px] bg-black/30 px-1.5 py-0.5 rounded">Тиімді</span>
+                    </button>
+                    <button type="button" onclick="setGlobalDuration(0)" id="dur-btn-0" class="duration-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-cs-muted hover:text-white">
+                        Мәңгілік <span class="ml-1 text-[10px] text-cs-gold">★</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Тарифтік карточкалар торы -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+                
+                <!-- 1. Тариф VIP -->
+                <div class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-bold uppercase tracking-wider">
+                                Бастапқы
+                            </span>
+                            <i class="fa-solid fa-star text-sky-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white uppercase mb-1">VIP</h3>
+                        <p class="text-xs text-cs-muted mb-6">Ыңғайлы ойын және чатта ерекшелену үшін тамаша таңдау.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-cs-border">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-vip" class="font-display font-bold text-4xl text-white">1 290</span>
+                                <span class="text-cs-orange font-bold text-xl">₸</span>
+                                <span id="period-vip" class="text-xs text-cs-muted ml-1">/ 30 күн</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-cs-text mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+                                <span>Чатта және TAB-та <strong>[VIP]</strong> префиксі</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+                                <span>Әр раунд сайын тегін гранаталар жиынтығы мен сауыт + дулыға</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+                                <span>VIP-қару мәзіріне қолжетімділік (2-раундтан бастап AK-47, M4A1, AWP)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+                                <span>Басқа (Headshot) тигізгені үшін +15 HP бонус</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+                                <span>Толы серверге кіруге арналған резервтік слот</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openPurchaseModal('vip')" class="w-full py-3.5 px-4 rounded-xl bg-cs-dark hover:bg-sky-600 border border-cs-border hover:border-sky-500 text-white font-semibold text-sm transition cursor-pointer">
+                        Сатып алу
+                    </button>
+                </div>
+
+                <!-- 2. Тариф АДМИН (Танымал) -->
+                <div class="relative bg-cs-card hover:bg-cs-cardHover border-2 border-cs-orange rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-neon-orange">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-cs-orange to-amber-500 text-cs-dark font-display font-bold text-xs px-4 py-1 rounded-full uppercase tracking-wider shadow-lg whitespace-nowrap">
+                        Танымал таңдау
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-cs-orange/15 text-cs-orange border border-cs-orange/30 text-xs font-bold uppercase tracking-wider">
+                                Тәртіп сақшысы
+                            </span>
+                            <i class="fa-solid fa-shield-halved text-cs-orange text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white uppercase mb-1">АДМИН</h3>
+                        <p class="text-xs text-cs-muted mb-6">Серверді бақылау және модерациялауға арналған толық құралдар.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-cs-border">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-admin" class="font-display font-bold text-4xl text-white">2 490</span>
+                                <span class="text-cs-orange font-bold text-xl">₸</span>
+                                <span id="period-admin" class="text-xs text-cs-muted ml-1">/ 30 күн</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-cs-text mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-orange mt-1"></i>
+                                <span><strong>VIP тарифінің барлық мүмкіндіктері</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-orange mt-1"></i>
+                                <span>Админ-мәзірге қолжетімділік (AmxModMenu / SourceMod)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-orange mt-1"></i>
+                                <span>Ереже бұзушыларды Кик (Kick), Бан (Ban) және Мут (Gag) жасау</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-orange mt-1"></i>
+                                <span>Дауыс беруді бастау және картаны ауыстыру</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-orange mt-1"></i>
+                                <span><strong>[АДМИН]</strong> префиксі және админ-чатқа қолжетімділік</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openPurchaseModal('admin')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cs-orange to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-sm shadow-neon-orange transition cursor-pointer">
+                        Сатып алу
+                    </button>
+                </div>
+
+                <!-- 3. Тариф СУПЕР-АДМИН -->
+                <div class="bg-cs-card hover:bg-cs-cardHover border border-cs-gold/50 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-cs-gold/15 text-cs-gold border border-cs-gold/30 text-xs font-bold uppercase tracking-wider">
+                                Элита
+                            </span>
+                            <i class="fa-solid fa-crown text-cs-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white uppercase mb-1">СУПЕР-АДМИН</h3>
+                        <p class="text-xs text-cs-muted mb-6">Кеңейтілген құқықтар, иммунитет және бірегей механикалар.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-cs-border">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-superadmin" class="font-display font-bold text-4xl text-white">4 290</span>
+                                <span class="text-cs-gold font-bold text-xl">₸</span>
+                                <span id="period-superadmin" class="text-xs text-cs-muted ml-1">/ 30 күн</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-cs-text mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-gold mt-1"></i>
+                                <span><strong>АДМИН + GOLD VIP барлық құқықтары</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-gold mt-1"></i>
+                                <span>Басқа админдердің кик/банынан <strong>толық иммунитет</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-gold mt-1"></i>
+                                <span>Граб (Grab) және Өрмекші торы (Hook) мүмкіндіктері</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-gold mt-1"></i>
+                                <span>Эксклюзивті алтын қару модельдері (+15% зақым)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-cs-gold mt-1"></i>
+                                <span>Ойыншыларға сынақ мерзіміне VIP беру мүмкіндігі</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openPurchaseModal('superadmin')" class="w-full py-3.5 px-4 rounded-xl bg-cs-dark hover:bg-cs-gold hover:text-cs-dark border border-cs-gold/50 text-cs-gold font-bold text-sm transition cursor-pointer">
+                        Сатып алу
+                    </button>
+                </div>
+
+                <!-- 4. Тариф НЕГІЗІН ҚАЛАУШЫ -->
+                <div class="bg-gradient-to-b from-cs-card to-[#181314] hover:from-cs-cardHover border border-rose-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold uppercase tracking-wider">
+                                Максимум
+                            </span>
+                            <i class="fa-solid fa-fire text-rose-500 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white uppercase mb-1">НЕГІЗІН ҚАЛАУШЫ</h3>
+                        <p class="text-xs text-cs-muted mb-6">Сервердегі абсолютті билік және жоба демеушісі мәртебесі.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-cs-border">
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-founder" class="font-display font-bold text-4xl text-white">7 990</span>
+                                <span class="text-rose-500 font-bold text-xl">₸</span>
+                                <span id="period-founder" class="text-xs text-cs-muted ml-1">/ 30 күн</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-cs-text mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-rose-400 mt-1"></i>
+                                <span><strong>СУПЕР-АДМИН барлық мүмкіндіктері</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-rose-400 mt-1"></i>
+                                <span>RCON-командалар мен сервер баптауларына қолжетімділік</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-rose-400 mt-1"></i>
+                                <span>Өз таңдауыңыз бойынша бірегей түрлі-түсті префикс</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-rose-400 mt-1"></i>
+                                <span>Жеке кейіпкер скині және бірегей пышақ</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-rose-400 mt-1"></i>
+                                <span>Discord-та <strong>Демеуші</strong> рөлі және басымдықты қолдау</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openPurchaseModal('founder')" class="w-full py-3.5 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500/50 text-rose-300 hover:text-white font-bold text-sm transition cursor-pointer">
+                        Сатып алу
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ӘКІМШІЛІК ЕРЕЖЕЛЕРІ (ACCORDION) ==================== -->
+    <section id="rules" class="relative z-10 py-16 bg-cs-card/40 border-y border-cs-border">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-cs-orange font-semibold text-xs uppercase tracking-widest">Ар-намыс кодексі</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-1">
+                    ӘКІМШІЛІК <span class="text-cs-orange">ЕРЕЖЕЛЕРІ</span>
+                </h2>
+                <p class="text-cs-muted text-sm mt-2">
+                    Артықшылықты сатып ала отырып, сіз жоба жарғысын сақтауға келісесіз. Ережелерді бұзу ескертуге немесе құқықтарды алып тастауға әкеледі.
+                </p>
+            </div>
+
+            <div class="space-y-3" id="rules-accordion">
+                <!-- Ереже 1 -->
+                <div class="bg-cs-card border border-cs-border rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cs-cardHover transition cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-cs-orange/15 text-cs-orange font-display font-bold flex items-center justify-center text-sm">01</span>
+                            <span class="font-semibold text-white text-sm sm:text-base">Себепсіз бан және кик беруге тыйым салынады</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-cs-muted transition-transform duration-200"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-4 pt-1 text-xs sm:text-sm text-cs-muted leading-relaxed border-t border-cs-border/50">
+                        Әкімшіге жеке араздық, қарсыластың жақсы ойыны немесе тексерусіз ойыншыларды бандауға, киктеуге немесе мут беруге қатаң тыйым салынады. Бан себебі нақты әрі сервер ережелеріне сай болуы тиіс (мысалы: <code>WallHack</code>, <code>AimBot</code>, <code>Балағаттау</code>).
+                    </div>
+                </div>
+
+                <!-- Ереже 2 -->
+                <div class="bg-cs-card border border-cs-border rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cs-cardHover transition cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-cs-orange/15 text-cs-orange font-display font-bold flex items-center justify-center text-sm">02</span>
+                            <span class="font-semibold text-white text-sm sm:text-base">Демо-жазба және бақылау міндеттілігі</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-cs-muted transition-transform duration-200"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-4 pt-1 text-xs sm:text-sm text-cs-muted leading-relaxed border-t border-cs-border/50">
+                        Ойыншыны чит қолданғаны үшін бандамас бұрын, әкімші бақылаушылар (Spectator) қатарына өтіп, күдіктіні кемінде 2–3 раунд бақылауға міндетті. Сервер POV-демоны автоматты түрде жазады, бірақ әкімші форумда немесе Discord-та бан себебін дәлелдеуге дайын болуы керек.
+                    </div>
+                </div>
+
+                <!-- Ереже 3 -->
+                <div class="bg-cs-card border border-cs-border rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cs-cardHover transition cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-cs-orange/15 text-cs-orange font-display font-bold flex items-center justify-center text-sm">03</span>
+                            <span class="font-semibold text-white text-sm sm:text-base">Артықшылықтарды асыра пайдалануға тыйым салу (Grab / Hook / Slap)</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-cs-muted transition-transform duration-200"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-4 pt-1 text-xs sm:text-sm text-cs-muted leading-relaxed border-t border-cs-border/50">
+                        Раунд басында позицияларды жылдам иелену үшін өрмекші торын (Hook) қолдануға, ойын-сауық үшін ойыншыларды лақтыруға (Slap) немесе Grab көмегімен ойын процесіне кедергі келтіруге тыйым салынады. Бұл функциялар тек тұрып қалған ойыншыларға көмектесу және тәртіп бұзушыларды жазалау үшін арналған.
+                    </div>
+                </div>
+
+                <!-- Ереже 4 -->
+                <div class="bg-cs-card border border-cs-border rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cs-cardHover transition cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-cs-orange/15 text-cs-orange font-display font-bold flex items-center justify-center text-sm">04</span>
+                            <span class="font-semibold text-white text-sm sm:text-base">Микрофон ережелері және аккаунтты бермеу талабы</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-cs-muted transition-transform duration-200"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-4 pt-1 text-xs sm:text-sm text-cs-muted leading-relaxed border-t border-cs-border/50">
+                        Әкімші — сервердің айнасы. Ойыншыларды қорлауға, жанжал тудыруға және жалпы микрофонда/чатта балағат сөздер айтуға тыйым салынады. Сондай-ақ админканың құпиясөзін үшінші тұлғаларға беруге қатаң тыйым салынады.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КОНСОЛЬДЫҚ КОМАНДАЛАР ЖӘНЕ БИНДТЕР (TABS) ==================== -->
+    <section id="commands" class="relative z-10 py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-cs-gold font-semibold text-xs uppercase tracking-widest">Әкімші жадынамасы</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-1">
+                    КОНСОЛЬДЫҚ <span class="text-cs-gold">КОМАНДАЛАР</span> МЕН БИНДТЕР
+                </h2>
+                <p class="text-cs-muted text-sm mt-2">
+                    Ойын консоліне (~) қою үшін кез келген команданы басып көшіріп алыңыз.
+                </p>
+            </div>
+
+            <!-- Қойындылар (Tabs) -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="switchCommandTab('cs16')" id="tab-cs16" class="cmd-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cs-orange text-white shadow-neon-orange transition cursor-pointer">
+                    <i class="fa-solid fa-terminal mr-1.5"></i> CS 1.6 (AMX Mod X)
+                </button>
+                <button onclick="switchCommandTab('cs2')" id="tab-cs2" class="cmd-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cs-card text-cs-muted hover:text-white border border-cs-border transition cursor-pointer">
+                    <i class="fa-solid fa-code mr-1.5"></i> CS2 / CS:GO (SourceMod / CSS)
+                </button>
+                <button onclick="switchCommandTab('binds')" id="tab-binds" class="cmd-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cs-card text-cs-muted hover:text-white border border-cs-border transition cursor-pointer">
+                    <i class="fa-solid fa-keyboard mr-1.5"></i> Пайдалы биндтер
+                </button>
+            </div>
+
+            <!-- Қойындылар мазмұны -->
+            <div id="cmd-content-cs16" class="cmd-panel grid sm:grid-cols-2 gap-4">
+                <div onclick="copyToClipboard('amxmodmenu', 'amxmodmenu командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-orange font-mono font-bold text-sm">amxmodmenu</code>
+                        <p class="text-xs text-cs-muted mt-1">Әкімшінің басты графикалық мәзірін ашу</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-orange transition"></i>
+                </div>
+                <div onclick="copyToClipboard('vipmenu', 'vipmenu командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-orange font-mono font-bold text-sm">vipmenu</code>
+                        <p class="text-xs text-cs-muted mt-1">VIP-қарулар мен бонустар таңдау мәзірін ашу</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-orange transition"></i>
+                </div>
+                <div onclick="copyToClipboard('amx_ban 60 &quot;Ник&quot; &quot;Себебі&quot;', 'Бан командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-orange font-mono font-bold text-sm">amx_ban 60 "Ник" "Себебі"</code>
+                        <p class="text-xs text-cs-muted mt-1">Ойыншыны көрсетілген уақытқа (минутпен) бандау</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-orange transition"></i>
+                </div>
+                <div onclick="copyToClipboard('amx_gagmenu', 'amx_gagmenu командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-orange font-mono font-bold text-sm">amx_gagmenu</code>
+                        <p class="text-xs text-cs-muted mt-1">Дауыстық және мәтіндік чатты бұғаттау мәзірі (Мут)</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-orange transition"></i>
+                </div>
+            </div>
+
+            <div id="cmd-content-cs2" class="cmd-panel hidden grid sm:grid-cols-2 gap-4">
+                <div onclick="copyToClipboard('css_admin', 'css_admin командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-gold font-mono font-bold text-sm">css_admin / sm_admin</code>
+                        <p class="text-xs text-cs-muted mt-1">CS2 / CS:GO серверін басқару панелін ашу</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-gold transition"></i>
+                </div>
+                <div onclick="copyToClipboard('css_kick #userid &quot;Себебі&quot;', 'Кик командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-gold font-mono font-bold text-sm">css_kick #userid "Себебі"</code>
+                        <p class="text-xs text-cs-muted mt-1">Себебін көрсете отырып ойыншыны серверден шығару</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-gold transition"></i>
+                </div>
+                <div onclick="copyToClipboard('css_mute #userid 30', 'Мут командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-gold font-mono font-bold text-sm">css_mute #userid 30</code>
+                        <p class="text-xs text-cs-muted mt-1">Ереже бұзушының микрофонын 30 минутқа өшіру</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-gold transition"></i>
+                </div>
+                <div onclick="copyToClipboard('css_map de_dust2', 'Карта ауыстыру командасы көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-cs-gold font-mono font-bold text-sm">css_map de_dust2</code>
+                        <p class="text-xs text-cs-muted mt-1">Сервердегі ағымдағы картаны мәжбүрлеп ауыстыру</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-cs-gold transition"></i>
+                </div>
+            </div>
+
+            <div id="cmd-content-binds" class="cmd-panel hidden grid sm:grid-cols-2 gap-4">
+                <div onclick="copyToClipboard('bind &quot;F3&quot; &quot;amxmodmenu&quot;', 'F3 бинді көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-emerald-400 font-mono font-bold text-sm">bind "F3" "amxmodmenu"</code>
+                        <p class="text-xs text-cs-muted mt-1">F3 пернесін басу арқылы админ-мәзірді ашу</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-emerald-400 transition"></i>
+                </div>
+                <div onclick="copyToClipboard('bind &quot;F4&quot; &quot;vipmenu&quot;', 'F4 бинді көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-emerald-400 font-mono font-bold text-sm">bind "F4" "vipmenu"</code>
+                        <p class="text-xs text-cs-muted mt-1">F4 пернесімен VIP-мәзірді жылдам шақыру</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-emerald-400 transition"></i>
+                </div>
+                <div onclick="copyToClipboard('bind &quot;v&quot; &quot;+hook&quot;', 'Өрмекші торы бинді көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-emerald-400 font-mono font-bold text-sm">bind "v" "+hook"</code>
+                        <p class="text-xs text-cs-muted mt-1">Өрмекші торын қолдану (Супер-Админ және жоғары)</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-emerald-400 transition"></i>
+                </div>
+                <div onclick="copyToClipboard('bind &quot;c&quot; &quot;+grab&quot;', 'Граб бинді көшірілді!')" class="bg-cs-card hover:bg-cs-cardHover border border-cs-border rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer group transition">
+                    <div>
+                        <code class="text-emerald-400 font-mono font-bold text-sm">bind "c" "+grab"</code>
+                        <p class="text-xs text-cs-muted mt-1">Grab көмегімен ойыншыларды/қаруды жылжыту</p>
+                    </div>
+                    <i class="fa-regular fa-copy text-cs-muted group-hover:text-emerald-400 transition"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ТӨМЕНГІ БӨЛІМ (FOOTER) ==================== -->
+    <footer class="relative z-10 bg-cs-card border-t border-cs-border pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-cs-border">
+                
+                <!-- Жоба туралы -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-cs-orange flex items-center justify-center text-cs-dark font-bold">
+                            <i class="fa-solid fa-crosshairs"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white tracking-wider">STRIKE<span class="text-cs-orange">-ELITE</span></span>
+                    </div>
+                    <p class="text-xs text-cs-muted leading-relaxed">
+                        Төмен пинг, тұрақты 1000+ FPS және жауапты әкімшілігі бар Counter-Strike ойын серверлері кешені. 2019 жылдан бері жұмыс істейміз.
+                    </p>
+                </div>
+
+                <!-- Навигация -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Навигация және мониторинг</h4>
+                    <ul class="space-y-2 text-xs text-cs-muted">
+                        <li><a href="#pricing" class="hover:text-cs-orange transition">VIP / Админка сатып алу</a></li>
+                        <li><a href="#rules" class="hover:text-cs-orange transition">Әкімшілік ережелері</a></li>
+                        <li><a href="#commands" class="hover:text-cs-orange transition">Консольдық командалар</a></li>
+                        <li><a href="#" onclick="copyToClipboard('46.174.52.18:27015', 'Мониторинг үшін IP көшірілді!'); return false;" class="hover:text-cs-orange transition">Сервер мониторингі (46.174.52.18:27015)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Әлеуметтік желілер -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Біз әлеуметтік желілерде</h4>
+                    <p class="text-xs text-cs-muted">Қауымдастыққа қосылыңыз, турнирлер мен артықшылықтар ұтыс ойындарын бақылаңыз:</p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-cs-dark hover:bg-[#5865F2] border border-cs-border flex items-center justify-center text-cs-text hover:text-white transition" title="Discord">
+                            <i class="fa-brands fa-discord text-lg"></i>
+                        </a>
+                        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-cs-dark hover:bg-[#229ED9] border border-cs-border flex items-center justify-center text-cs-text hover:text-white transition" title="Telegram">
+                            <i class="fa-brands fa-telegram text-lg"></i>
+                        </a>
+                        <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-cs-dark hover:bg-[#0077FF] border border-cs-border flex items-center justify-center text-cs-text hover:text-white transition" title="ВКонтакте">
+                            <i class="fa-brands fa-vk text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cs-muted">
+                <p>© 2026 STRIKE-ELITE. Барлық құқықтар қорғалған. Counter-Strike — Valve Corporation тіркелген сауда белгісі.</p>
+                <p class="text-[11px]">Автоматты донат жүйесі • Төлемдерді қабылдау 24/7</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== САТЫП АЛУ МОДАЛЬДЫ ТЕРЕЗЕСІ (MODAL) ==================== -->
+    <div id="purchase-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-lg bg-cs-card border border-cs-border rounded-2xl shadow-2xl overflow-hidden my-auto">
+            
+            <!-- Модальды терезе тақырыбы -->
+            <div class="px-6 py-4 bg-cs-dark border-b border-cs-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-cart-shopping text-cs-orange"></i>
+                    <h3 class="font-display font-bold text-xl text-white uppercase tracking-wide">Артықшылықты рәсімдеу</h3>
+                </div>
+                <button onclick="closePurchaseModal()" class="w-8 h-8 rounded-lg bg-cs-card hover:bg-rose-500/20 text-cs-muted hover:text-rose-400 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Рәсімдеу формасы (1-қадам) -->
+            <form id="purchase-form" onsubmit="handleOrderSubmit(event)" class="p-6 space-y-4">
+                
+                <!-- Тариф пен мерзімді терезе ішінде таңдау -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-cs-muted uppercase mb-1.5">Артықшылық</label>
+                        <select id="modal-tier" onchange="recalculateModalPrice()" class="w-full bg-cs-dark border border-cs-border focus:border-cs-orange rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            <option value="vip">VIP</option>
+                            <option value="admin" selected>АДМИН</option>
+                            <option value="superadmin">СУПЕР-АДМИН</option>
+                            <option value="founder">НЕГІЗІН ҚАЛАУШЫ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-cs-muted uppercase mb-1.5">Қолданылу мерзімі</label>
+                        <select id="modal-duration" onchange="recalculateModalPrice()" class="w-full bg-cs-dark border border-cs-border focus:border-cs-orange rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            <option value="7">7 күн</option>
+                            <option value="30" selected>30 күн</option>
+                            <option value="0">Мәңгілік</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Никнейм немесе SteamID -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="player-id" class="text-xs font-semibold text-cs-muted uppercase">Никнейм немесе SteamID <span class="text-rose-500">*</span></label>
+                        <button type="button" onclick="toggleSteamHint()" class="text-[11px] text-cs-orange hover:underline cursor-pointer">
+                            SteamID қалай білуге болады?
+                        </button>
+                    </div>
+                    <input type="text" id="player-id" required placeholder="Мысалы: Batyr_KZ немесе STEAM_0:1:12345678" 
+                           class="w-full bg-cs-dark border border-cs-border focus:border-cs-orange rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-cs-muted/50 outline-none">
+                    <div id="steam-hint" class="hidden mt-2 p-2.5 rounded-lg bg-cs-dark/90 border border-cs-orange/30 text-[11px] text-cs-muted">
+                        Кез келген Counter-Strike серверіне кіріңіз, <kbd class="px-1.5 py-0.5 bg-cs-card rounded text-white">~</kbd> пернесімен консольді ашып, <code class="text-cs-orange">status</code> командасын енгізіңіз. <code>STEAM_0:1:...</code> немесе <code>STEAM_1:0:...</code> түріндегі мәнді көшіріп алыңыз.
+                    </div>
+                </div>
+
+                <!-- Админка құпиясөзі -->
+                <div>
+                    <label for="admin-password" class="block text-xs font-semibold text-cs-muted uppercase mb-1.5">
+                        Кіру құпиясөзі (setinfo _pw) <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="admin-password" required minlength="4" placeholder="Сенімді құпиясөз ойлап табыңыз (кемінде 4 таңба)" 
+                           class="w-full bg-cs-dark border border-cs-border focus:border-cs-orange rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-cs-muted/50 outline-none">
+                </div>
+
+                <!-- Байланыс (Email немесе Telegram) -->
+                <div>
+                    <label for="player-contact" class="block text-xs font-semibold text-cs-muted uppercase mb-1.5">
+                        Байланыс үшін Email немесе Telegram <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="player-contact" required placeholder="@username немесе player@mail.kz" 
+                           class="w-full bg-cs-dark border border-cs-border focus:border-cs-orange rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-cs-muted/50 outline-none">
+                </div>
+
+                <!-- Промокод -->
+                <div>
+                    <label for="promo-input" class="block text-xs font-semibold text-cs-muted uppercase mb-1.5">Промокод (бар болса)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-input" placeholder="CS2026 енгізіңіз" 
+                               class="flex-1 bg-cs-dark border border-cs-border focus:border-cs-orange rounded-xl px-3.5 py-2 text-sm text-white uppercase font-mono outline-none">
+                        <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-cs-dark hover:bg-cs-orange border border-cs-border hover:border-cs-orange text-xs font-semibold text-white transition cursor-pointer">
+                            Қолдану
+                        </button>
+                    </div>
+                    <p id="promo-status" class="text-xs mt-1 hidden"></p>
+                </div>
+
+                <!-- Төлем тәсілі -->
+                <div>
+                    <label class="block text-xs font-semibold text-cs-muted uppercase mb-1.5">Төлем тәсілі</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment_method" value="Kaspi Bank (QR / Аударым)" checked class="peer sr-only">
+                            <div class="p-2.5 rounded-xl bg-cs-dark border border-cs-border peer-checked:border-cs-orange peer-checked:bg-cs-orange/10 text-center transition">
+                                <i class="fa-solid fa-qrcode text-rose-500 text-base block mb-1"></i>
+                                <span class="text-[11px] font-medium text-white">Kaspi Bank</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment_method" value="Visa / Mastercard" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl bg-cs-dark border border-cs-border peer-checked:border-cs-orange peer-checked:bg-cs-orange/10 text-center transition">
+                                <i class="fa-regular fa-credit-card text-cs-orange text-base block mb-1"></i>
+                                <span class="text-[11px] font-medium text-white">Visa / MC</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment_method" value="Qiwi / ЮMoney" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl bg-cs-dark border border-cs-border peer-checked:border-cs-orange peer-checked:bg-cs-orange/10 text-center transition">
+                                <i class="fa-solid fa-wallet text-purple-400 text-base block mb-1"></i>
+                                <span class="text-[11px] font-medium text-white">Qiwi / ЮMoney</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment_method" value="Steam скиндері" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl bg-cs-dark border border-cs-border peer-checked:border-cs-orange peer-checked:bg-cs-orange/10 text-center transition">
+                                <i class="fa-brands fa-steam text-sky-400 text-base block mb-1"></i>
+                                <span class="text-[11px] font-medium text-white">Steam скины</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Қорытынды сома және төлем батырмасы -->
+                <div class="pt-3 border-t border-cs-border flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs text-cs-muted block">Төлеуге:</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="modal-final-price" class="font-display font-bold text-3xl text-white">2 490 ₸</span>
+                            <span id="modal-old-price" class="text-xs text-cs-muted line-through hidden">2 490 ₸</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cs-orange to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-sm uppercase tracking-wide shadow-neon-orange transition transform active:scale-95 cursor-pointer">
+                        Төлемге өту <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Тапсырыс сәтті рәсімделген экран (2-қадам) -->
+            <div id="order-success-view" class="hidden p-6 space-y-5">
+                <div class="text-center space-y-2">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-2xl text-white uppercase">Өтінім сәтті жасалды!</h4>
+                    <p class="text-xs text-cs-muted"><strong id="success-tier-name" class="text-cs-orange">АДМИН</strong> артықшылығы <strong id="success-player-name" class="text-white">Player</strong> ойыншысы үшін белсендірілді.</p>
+                </div>
+
+                <div class="bg-cs-dark border border-cs-border rounded-xl p-4 space-y-3 text-xs">
+                    <div class="font-semibold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-terminal text-cs-orange"></i> Ойында іске қосу нұсқаулығы:
+                    </div>
+                    <ol class="list-decimal list-inside space-y-2 text-cs-muted">
+                        <li>Counter-Strike ойынын қосып, <kbd class="px-1.5 py-0.5 bg-cs-card rounded text-white">~</kbd> пернесімен консольді ашыңыз.</li>
+                        <li>Құпиясөзіңізбен авторизация командасын енгізіңіз:</li>
+                    </ol>
+                    <div class="flex items-center justify-between bg-cs-card border border-cs-border rounded-lg p-2.5 font-mono text-cs-gold">
+                        <span id="success-setinfo-cmd">setinfo "_pw" "password"</span>
+                        <button type="button" onclick="copySetinfoCommand()" class="text-xs text-cs-orange hover:underline ml-2 cursor-pointer">
+                            Көшіру
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-cs-muted">
+                        3. <code class="text-white">46.174.52.18:27015</code> серверіне кіріңіз — құқықтар автоматты түрде жұмыс істей бастайды!
+                    </p>
+                </div>
+
+                <button type="button" onclick="closePurchaseModal()" class="w-full py-3 rounded-xl bg-cs-orange hover:bg-orange-500 text-white font-bold text-sm transition cursor-pointer">
+                    Тамаша, терезені жабу
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== СКРИПТТЕР (JAVASCRIPT) ==================== -->
+    <script>
+        // Тарифтер мен бағалар дерекқоры (Теңгемен: 7 күн, 30 күн, 0 = Мәңгілік)
+        const PRICING_DATA = {
+            vip: {
+                name: 'VIP',
+                prices: { 7: 490, 30: 1290, 0: 3490 }
+            },
+            admin: {
+                name: 'АДМИН',
+                prices: { 7: 990, 30: 2490, 0: 6990 }
+            },
+            superadmin: {
+                name: 'СУПЕР-АДМИН',
+                prices: { 7: 1690, 30: 4290, 0: 11990 }
+            },
+            founder: {
+                name: 'НЕГІЗІН ҚАЛАУШЫ',
+                prices: { 7: 2990, 30: 7990, 0: 21990 }
+            }
+        };
+
+        let currentGlobalDuration = 30;
+        let isPromoApplied = false;
+        const PROMO_CODE = 'CS2026';
+        const PROMO_DISCOUNT = 0.15; // 15%
+
+        // Сандарды әдемі пішімдеу (мысалы: 2 490)
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        // Мобильді мәзір
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Қалқымалы хабарлама (Toast) функциясы
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'border-rose-500/50 text-rose-200' : 'border-cs-orange/60 text-white';
+            const iconClass = type === 'error' ? 'fa-circle-exclamation text-rose-500' : 'fa-circle-check text-cs-orange';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 bg-cs-card/95 backdrop-blur-md border ${bgClass} px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Мәтінді алмасу буферіне көшіру
+        function copyToClipboard(text, successMessage = 'Алмасу буферіне көшірілді!') {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage, 'success');
+            } catch (err) {
+                showToast('Мәтінді көшіру мүмкін болмады', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Тариф карточкаларындағы мерзімді ауыстыру
+        function setGlobalDuration(days) {
+            currentGlobalDuration = days;
+
+            document.querySelectorAll('.duration-btn').forEach(btn => {
+                btn.classList.remove('bg-cs-orange', 'text-white', 'shadow-neon-orange');
+                btn.classList.add('text-cs-muted');
+            });
+            const activeBtn = document.getElementById(`dur-btn-${days}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-cs-muted');
+                activeBtn.classList.add('bg-cs-orange', 'text-white', 'shadow-neon-orange');
+            }
+
+            const periodLabel = days === 0 ? '/ мәңгілік' : `/ ${days} күн`;
+            Object.keys(PRICING_DATA).forEach(tierKey => {
+                const priceEl = document.getElementById(`price-${tierKey}`);
+                const periodEl = document.getElementById(`period-${tierKey}`);
+                if (priceEl && periodEl) {
+                    priceEl.textContent = formatPrice(PRICING_DATA[tierKey].prices[days]);
+                    periodEl.textContent = periodLabel;
+                }
+            });
+        }
+
+        // Сатып алу модальды терезесін ашу
+        function openPurchaseModal(tierKey = 'admin', forcedDuration = null) {
+            const modal = document.getElementById('purchase-modal');
+            const form = document.getElementById('purchase-form');
+            const successView = document.getElementById('order-success-view');
+
+            form.classList.remove('hidden');
+            successView.classList.add('hidden');
+
+            document.getElementById('modal-tier').value = tierKey;
+            document.getElementById('modal-duration').value = forcedDuration !== null ? forcedDuration : currentGlobalDuration;
+
+            recalculateModalPrice();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Модальды терезені жабу
+        function closePurchaseModal() {
+            const modal = document.getElementById('purchase-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Терезе сыртына басқанда жабу
+        document.getElementById('purchase-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'purchase-modal') {
+                closePurchaseModal();
+            }
+        });
+
+        // SteamID анықтамасын көрсету/жасыру
+        function toggleSteamHint() {
+            const hint = document.getElementById('steam-hint');
+            hint.classList.toggle('hidden');
+        }
+
+        // Промокодты тексеру және қолдану
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input');
+            const statusEl = document.getElementById('promo-status');
+            const code = input.value.trim().toUpperCase();
+
+            statusEl.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+
+            if (code === PROMO_CODE) {
+                isPromoApplied = true;
+                statusEl.textContent = '✓ CS2026 промокоды іске қосылды! 15% жеңілдік қолданылды.';
+                statusEl.classList.add('text-emerald-400');
+                showToast('15% жеңілдік сәтті қолданылды!');
+            } else {
+                isPromoApplied = false;
+                statusEl.textContent = '✕ Промокод қате. CS2026 кодын енгізіп көріңіз.';
+                statusEl.classList.add('text-rose-400');
+            }
+            recalculateModalPrice();
+        }
+
+        // Модальды терезедегі қорытынды бағаны қайта есептеу
+        function recalculateModalPrice() {
+            const tierKey = document.getElementById('modal-tier').value;
+            const duration = parseInt(document.getElementById('modal-duration').value, 10);
+            const basePrice = PRICING_DATA[tierKey].prices[duration];
+
+            const finalPriceEl = document.getElementById('modal-final-price');
+            const oldPriceEl = document.getElementById('modal-old-price');
+
+            if (isPromoApplied) {
+                const discounted = Math.round(basePrice * (1 - PROMO_DISCOUNT));
+                finalPriceEl.textContent = `${formatPrice(discounted)} ₸`;
+                oldPriceEl.textContent = `${formatPrice(basePrice)} ₸`;
+                oldPriceEl.classList.remove('hidden');
+            } else {
+                finalPriceEl.textContent = `${formatPrice(basePrice)} ₸`;
+                oldPriceEl.classList.add('hidden');
+            }
+        }
+
+        // Сатып алу формасын жіберуді өңдеу
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+
+            const tierKey = document.getElementById('modal-tier').value;
+            const playerId = document.getElementById('player-id').value.trim();
+            const password = document.getElementById('admin-password').value.trim();
+
+            if (!playerId || !password) {
+                showToast('Барлық міндетті өрістерді толтырыңыз', 'error');
+                return;
+            }
+
+            document.getElementById('success-tier-name').textContent = PRICING_DATA[tierKey].name;
+            document.getElementById('success-player-name').textContent = playerId;
+            document.getElementById('success-setinfo-cmd').textContent = `setinfo "_pw" "${password}"`;
+
+            document.getElementById('purchase-form').classList.add('hidden');
+            document.getElementById('order-success-view').classList.remove('hidden');
+            showToast('Тапсырыс сәтті рәсімделді!');
+        }
+
+        // Сәтті терезеден setinfo командасын көшіру
+        function copySetinfoCommand() {
+            const cmd = document.getElementById('success-setinfo-cmd').textContent;
+            copyToClipboard(cmd, 'Авторизация командасы көшірілді!');
+        }
+
+        // Ережелер аккордеоны
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i.fa-chevron-down');
+            const isHidden = content.classList.contains('hidden');
+
+            document.querySelectorAll('#rules-accordion .accordion-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('#rules-accordion i.fa-chevron-down').forEach(ic => ic.classList.remove('rotate-180'));
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // Командалар қойындыларын ауыстыру
+        function switchCommandTab(tabName) {
+            document.querySelectorAll('.cmd-tab').forEach(btn => {
+                btn.classList.remove('bg-cs-orange', 'text-white', 'shadow-neon-orange');
+                btn.classList.add('bg-cs-card', 'text-cs-muted', 'border', 'border-cs-border');
+            });
+
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            activeTab.classList.remove('bg-cs-card', 'text-cs-muted', 'border', 'border-cs-border');
+            activeTab.classList.add('bg-cs-orange', 'text-white', 'shadow-neon-orange');
+
+            document.querySelectorAll('.cmd-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`cmd-content-${tabName}`).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
